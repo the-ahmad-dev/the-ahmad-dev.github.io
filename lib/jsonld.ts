@@ -14,6 +14,7 @@ function person() {
     jobTitle: "Senior Software Engineer",
     url: `${site.url}/`,
     email: `mailto:${site.email}`,
+    telephone: site.phone,
     sameAs: socialLinks.map((l) => l.href),
     address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.institution },
