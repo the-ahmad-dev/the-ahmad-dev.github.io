@@ -1,0 +1,68 @@
+/* Architecture illustrations: synthetic SVG, themed through the design tokens. */
+
+.dg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dg-d { fill: none; stroke: var(--dg-stroke); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dg-dm { fill: var(--surface-raised); stroke: var(--dg-stroke); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dg-de { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.dg-dd { fill: none; stroke: var(--dg-line); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.7; vector-effect: non-scaling-stroke; }
+.dg-dl { fill: none; stroke: var(--dg-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.dg-dl.dg-em { stroke: var(--accent); }
+.dg-ed { fill: none; stroke: var(--dg-line); stroke-width: 1.2; }
+.dg-ed.dg-em { stroke: var(--accent); }
+.dg-dash { stroke-dasharray: 4 4; }
+.dg-adot { fill: var(--accent); stroke: none; }
+.dg-dotm { fill: var(--text-subtle); stroke: none; }
+.dg-ring { fill: none; stroke: var(--dg-ring); stroke-width: 1; }
+.dg-ring2 { fill: none; stroke: var(--dg-stroke); stroke-width: 1; stroke-dasharray: 2 5; }
+.dg-gate { fill: var(--surface); stroke: var(--accent); stroke-width: 1.4; }
+.dg-wall { fill: var(--accent-soft); stroke: none; }
+.dg-membrane { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.dg-dx { stroke: var(--dg-line); stroke-width: 1.6; stroke-linecap: round; }
+.dg-check { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dg-tick, .dg-dim { fill: none; stroke: var(--dg-stroke); stroke-width: 1; }
+.dg-dot-line { stroke-dasharray: 1 5; }
+.dg-flow { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 5; opacity: 0.85; fill: none; vector-effect: non-scaling-stroke; }
+.dg-sf-top { fill: var(--surface); stroke: var(--dg-stroke); stroke-width: 1; }
+.dg-sf-em { stroke: var(--accent); stroke-width: 1.5; }
+.dg-sf-l { fill: var(--slab-left); stroke: var(--dg-stroke); stroke-width: 1; }
+.dg-sf-r { fill: var(--slab-right); stroke: var(--dg-stroke); stroke-width: 1; }
+.dg-al { font: 500 10px var(--font-geist-mono), ui-monospace, monospace; fill: var(--text-subtle); letter-spacing: 0.08em; }
+.dg-at { font: 500 10.5px var(--font-geist-mono), ui-monospace, monospace; fill: var(--text); }
+.dg-badge { fill: var(--surface); stroke: var(--border-strong); }
+.dg-bn { font: 600 14px var(--font-geist-mono), ui-monospace, monospace; fill: var(--accent-strong); }
+.dg-hero .dg-al { font-size: 14.5px; }
+.dg-hero .dg-bn { font-size: 15px; }
+.dg-arrow path { fill: var(--dg-line); }
+.dg-arrow-em path { fill: var(--accent); }
+
+/* Flagship cards render labels slightly larger. */
+.dg-card .dg-at { font-size: 12px; }
+.dg-card .dg-al { font-size: 11.5px; }
+.dg-wide .dg-at { font-size: 13.5px; }
+.dg-wide .dg-al { font-size: 12.5px; }
+.dg-compact .dg-at { font-size: 15.5px; }
+.dg-compact .dg-al { font-size: 15px; }
+
+/* Narrow screens: SVG micro-labels give way to the HTML legend and caption. */
+@media (max-width: 767px) {
+  .dg-lbl { display: none; }
+}
+
+/* Restrained motion: only when the visitor has not asked for less. */
+@keyframes dg-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes dg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes dg-flow { to { stroke-dashoffset: -16; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg-hero .dg-slab {
+    animation: dg-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both, dg-bob 8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 110ms), calc(1s + var(--i) * 400ms);
+  }
+  .dg-hero .dg-flow { animation: dg-flow 2.4s linear infinite; }
+  .dg-agent .dg-flow { animation: dg-flow 2.8s linear infinite; }
+}
