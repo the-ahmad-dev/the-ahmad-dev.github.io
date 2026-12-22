@@ -8,7 +8,9 @@ export const site = {
   description:
     "Senior software engineer building AI-powered products, reliable backend systems and cloud infrastructure, and leading hands-on engineering teams.",
   url: "https://the-ahmad-dev.github.io",
-  email: "the.ahmad.dev@gmail.com",
+  email: "ahmd.ali.sabir@gmail.com",
+  phone: "+92 301 5306761",
+  phoneHref: "tel:+923015306761",
   copyright: "© 2026 Ahmad Ali",
   footerNote: "Projects are anonymised; diagrams are illustrative.",
 } as const;

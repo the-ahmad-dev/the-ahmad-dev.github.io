@@ -161,5 +161,5 @@ export const principles = {
 export const contact = {
   label: "07 / Contact",
   title: "Let's talk about the work.",
-  lead: "I am glad to talk about engineering, AI systems and technical leadership. Email is the best way to reach me.",
+  lead: "I am glad to talk about engineering, AI systems and technical leadership. Feel free to reach me by email or phone.",
 } as const;

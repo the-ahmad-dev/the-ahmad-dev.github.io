@@ -58,7 +58,8 @@ expect(!/_next\/image/.test(index), "index.html: next/image optimiser URL presen
   const approved = [
     "https://github.com/the-ahmad-dev",
     "https://www.linkedin.com/in/ahmdalli",
-    "mailto:the.ahmad.dev@gmail.com",
+    "mailto:ahmd.ali.sabir@gmail.com",
+    "tel:+923015306761",
   ];
   const homeIds = new Set([...index.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   const pageFiles = ["index.html", ...routes.map((r) => `${r}/index.html`)];
@@ -83,7 +84,7 @@ expect(!/_next\/image/.test(index), "index.html: next/image optimiser URL presen
       if (id === "") errors.push(`${h}: empty href="#"`);
       else if (slash === "/" ? !homeIds.has(id) : !ids.has(id)) errors.push(`${h}: anchor #${id} has no matching id`);
     }
-    for (const m of text.matchAll(/href="((?:https?:|mailto:)[^"]+)"/g)) {
+    for (const m of text.matchAll(/href="((?:https?:|mailto:|tel:)[^"]+)"/g)) {
       if (!approved.includes(m[1]) && !m[1].startsWith("https://the-ahmad-dev.github.io/")) {
         errors.push(`${h}: unapproved link ${m[1]}`);
       }
@@ -195,7 +196,7 @@ expect(!/_next\/image/.test(index), "index.html: next/image optimiser URL presen
   }
 }
 function approvedUrl(u) {
-  return ["https://github.com/the-ahmad-dev", "https://www.linkedin.com/in/ahmdalli", "mailto:"].some((a) => u.startsWith(a));
+  return ["https://github.com/the-ahmad-dev", "https://www.linkedin.com/in/ahmdalli", "mailto:", "tel:"].some((a) => u.startsWith(a));
 }
 
 // Internal links must resolve to files in the export.

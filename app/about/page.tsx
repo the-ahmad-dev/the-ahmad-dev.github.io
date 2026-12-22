@@ -126,7 +126,7 @@ export default function AboutPage() {
             Get in touch.
           </h2>
           <p className="text-lead text-muted mt-4 max-w-xl">
-            Email is the best way to reach me. {about.location}
+            Feel free to reach me by email or phone. {about.location}
           </p>
           <ContactLinks />
         </Reveal>

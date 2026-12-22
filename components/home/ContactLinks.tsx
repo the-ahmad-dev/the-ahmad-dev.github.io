@@ -11,6 +11,14 @@ export function ContactLinks() {
       >
         {site.email}
       </a>
+      <p className="mt-4">
+        <a
+          href={site.phoneHref}
+          className="text-muted hover:text-accent-strong text-lg font-medium tracking-tight no-underline transition-colors"
+        >
+          {site.phone}
+        </a>
+      </p>
       <div className="mt-6 flex flex-wrap gap-3 max-sm:[&>a]:flex-1">
         {socialLinks.map((link) => (
           <ButtonLink key={link.href} href={link.href} variant="secondary">
