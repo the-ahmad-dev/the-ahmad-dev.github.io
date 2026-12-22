@@ -35,6 +35,11 @@ export function Footer() {
             </TextLink>
           </li>
           <li>
+            <TextLink href={site.whatsappHref} tone="muted">
+              WhatsApp
+            </TextLink>
+          </li>
+          <li>
             <TextLink href="#top" tone="muted">
               Back to top
             </TextLink>

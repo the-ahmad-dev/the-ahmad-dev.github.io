@@ -60,6 +60,7 @@ expect(!/_next\/image/.test(index), "index.html: next/image optimiser URL presen
     "https://www.linkedin.com/in/ahmdalli",
     "mailto:ahmd.ali.sabir@gmail.com",
     "tel:+923015306761",
+    "https://wa.me/923015306761",
   ];
   const homeIds = new Set([...index.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   const pageFiles = ["index.html", ...routes.map((r) => `${r}/index.html`)];
@@ -196,7 +197,7 @@ expect(!/_next\/image/.test(index), "index.html: next/image optimiser URL presen
   }
 }
 function approvedUrl(u) {
-  return ["https://github.com/the-ahmad-dev", "https://www.linkedin.com/in/ahmdalli", "mailto:", "tel:"].some((a) => u.startsWith(a));
+  return ["https://github.com/the-ahmad-dev", "https://www.linkedin.com/in/ahmdalli", "mailto:", "tel:", "https://wa.me/923015306761"].some((a) => u.startsWith(a));
 }
 
 // Internal links must resolve to files in the export.

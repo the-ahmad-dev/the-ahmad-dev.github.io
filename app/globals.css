@@ -19,6 +19,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
   --color-on-accent: var(--on-accent);
+  --color-wa: var(--wa);
+  --color-wa-soft: var(--wa-soft);
+  --color-wa-line: var(--wa-line);
   --color-success: var(--success);
   --color-warning: var(--warning);
 
