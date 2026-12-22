@@ -17,6 +17,7 @@ const contentOnly = [{ id: "percent-figure", re: /\d\s?%/ }];
 
 const allowedUrl = [
   "https://github.com/the-ahmad-dev",
+  "https://wa.me/923015306761",
   "https://www.linkedin.com/in/ahmdalli",
   "https://the-ahmad-dev.github.io",
   "https://www.w3.org/",
