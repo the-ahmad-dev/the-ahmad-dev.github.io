@@ -17,6 +17,7 @@ export function Experience() {
             <li
               key={`${entry.employer}-${entry.period}`}
               className="timeline-item"
+              data-reveal
               data-current={entry.current ? "true" : "false"}
             >
               <time className="text-subtle pt-0.5 font-mono text-[0.8125rem] leading-relaxed tracking-[0.02em] tabular-nums">

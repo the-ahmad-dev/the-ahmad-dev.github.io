@@ -28,9 +28,13 @@ export default function ExperiencePage() {
           <SectionHeading id="progression-title" label="01 / Progression" title="How the role has grown" />
         </Reveal>
         <Reveal>
-          <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {progression.map((step) => (
-              <li key={step.when} className="border-line-strong border-t pt-4">
+          <ol data-reveal className="prog grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {progression.map((step, i) => (
+              <li
+                key={step.when}
+                className="border-line-strong border-t pt-4"
+                style={{ "--i": i } as React.CSSProperties}
+              >
                 <span className="text-accent font-mono text-xs leading-none font-medium tracking-[0.08em]">
                   {step.when}
                 </span>
@@ -49,7 +53,7 @@ export default function ExperiencePage() {
             id="roles-title"
             label="02 / Roles"
             title="Roles and responsibilities"
-            description="Hands-on engineering and technical leadership are listed separately for each role."
+            description="Engineering comes first for each role; leadership and delivery responsibilities follow."
           />
         </Reveal>
         <Reveal>

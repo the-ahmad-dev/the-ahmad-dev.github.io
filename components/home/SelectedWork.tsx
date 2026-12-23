@@ -26,14 +26,14 @@ export function SelectedWork() {
       <div className="grid gap-4">
         {flagshipProjects.map((project) => (
           <Reveal key={project.slug}>
-            <FlagshipCard project={project} figureLabel={`FIG. 0${project.order + 1}`} />
+            <FlagshipCard project={project} figureLabel={`FIG. 0${project.order + 1}`} variant="home" />
           </Reveal>
         ))}
       </div>
 
       <SubHead>{work.moreLabel}</SubHead>
       <Reveal>
-        <FeaturedGrid projects={featuredProjects} />
+        <FeaturedGrid projects={featuredProjects} variant="home" />
       </Reveal>
       <Reveal>
         <SupportingRows projects={supportingProjects} />

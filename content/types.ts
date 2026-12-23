@@ -20,12 +20,12 @@ export interface ProjectSummary {
   order: number;
   tier: ProjectTier;
   title: string;
-  /** What the project is. */
+  /** What the product does and the problem it addresses. */
   description: string;
-  /** What I did and who I worked with (first person). */
+  /** Concrete engineering challenges and decisions, written as short statements. */
+  highlights: readonly string[];
+  /** What I designed, built, directed or reviewed (first person); team work is named as team work. */
   contribution: string;
-  /** Description followed by contribution; used where one paragraph is shown (homepage). */
-  summary: string;
   role: string;
   technology?: readonly string[];
 }
@@ -47,7 +47,11 @@ export interface Discipline {
   summary: string;
   highlights: readonly string[];
   description: string;
+  /** The kinds of problem this discipline solves. */
+  problems: readonly string[];
   practices: readonly string[];
+  /** Decisions I make in this discipline. */
+  decisions: readonly string[];
   technology: readonly string[];
   appliedIn: readonly string[];
 }

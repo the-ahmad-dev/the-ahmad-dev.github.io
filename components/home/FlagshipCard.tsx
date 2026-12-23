@@ -6,6 +6,7 @@ import { Figure } from "@/components/ui/Figure";
 import { TechList } from "@/components/ui/TechChip";
 import type { FlagshipProject } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { Contribution, Highlights } from "./ProjectParts";
 
 function FlagshipFigure({ project, label }: { project: FlagshipProject; label: string }) {
   return (
@@ -39,55 +40,63 @@ const LAYOUT: Record<FlagshipProject["layout"], string> = {
 interface FlagshipCardProps {
   project: FlagshipProject;
   figureLabel: string;
-  /** "home" shows description and contribution together; "work" shows the description only. */
+  /** "home" shows three highlights; "work" shows all of them. */
   variant?: "home" | "work";
 }
 
-export function FlagshipCard({ project, figureLabel, variant = "home" }: FlagshipCardProps) {
+/** A major project: what it is, the engineering highlights and my contribution beside an illustration. */
+export function FlagshipCard({ project, figureLabel, variant = "work" }: FlagshipCardProps) {
+  const highlights = variant === "home" ? project.highlights.slice(0, 3) : project.highlights;
   const index = String(project.order).padStart(2, "0");
 
-  const heading = (
+  const intro = (
     <>
-      <p className="text-accent mb-3.5 font-mono text-[0.8125rem] leading-none font-medium tracking-[0.08em]">
-        {index} · FLAGSHIP
+      <p className="text-accent mb-3 font-mono text-[0.8125rem] leading-none font-medium tracking-[0.08em]">
+        {index}
       </p>
       <h3 className="text-h3">{project.title}</h3>
-      <p className="text-muted mt-3 text-base">
-        {variant === "work" ? project.description : project.summary}
-      </p>
+      <p className="text-muted mt-2.5 text-[0.9375rem] leading-relaxed sm:text-base">{project.description}</p>
     </>
   );
 
   const meta = (
-    <>
+    <div className="grid gap-3">
       <div className="flex flex-wrap gap-2">
         <Chip tone="role">{project.role}</Chip>
       </div>
       <TechList items={project.technology} />
-    </>
+    </div>
   );
 
   return (
     <article
+      aria-label={project.title}
       className={cn(
-        "bg-surface border-line shadow-card grid grid-cols-1 gap-5 rounded-lg border p-5 transition-colors md:p-7 lg:gap-10",
-        "hover:border-line-strong",
+        "bg-surface border-line shadow-card grid grid-cols-1 gap-4 rounded-lg border p-4 sm:p-5 md:p-6 lg:gap-9",
         LAYOUT[project.layout],
       )}
     >
       {project.layout === "band" ? (
         <>
           <FlagshipFigure project={project} label={figureLabel} />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[7fr_5fr] lg:gap-12">
-            <div>{heading}</div>
-            <div className="grid grid-cols-1 content-start gap-4">{meta}</div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1fr] lg:gap-10">
+            <div className="grid content-start gap-4">
+              <div>{intro}</div>
+              <Contribution text={project.contribution} />
+            </div>
+            <div className="grid content-start gap-4">
+              <Highlights items={highlights} />
+              {meta}
+            </div>
           </div>
         </>
       ) : (
         <>
-          <div>
-            {heading}
-            <div className="mt-4 grid grid-cols-1 gap-4">{meta}</div>
+          <div className="grid content-start gap-4">
+            <div>{intro}</div>
+            <Highlights items={highlights} />
+            <Contribution text={project.contribution} />
+            {meta}
           </div>
           <FlagshipFigure project={project} label={figureLabel} />
         </>

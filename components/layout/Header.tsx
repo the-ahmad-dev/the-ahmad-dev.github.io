@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { nav, site } from "@/content/site";
 import { Container } from "./Container";
 import { MobileNav } from "./MobileNav";
+import { MotionToggle } from "./MotionToggle";
 import { ThemeToggle } from "./ThemeToggle";
 
 const CONTACT_HREF = "/#contact";
@@ -33,6 +34,7 @@ export function Header() {
 
         <nav aria-label="Primary" className="ml-auto flex items-center gap-1">
           <NavLinks items={items} />
+          <MotionToggle />
           <ThemeToggle />
           <ButtonLink href={CONTACT_HREF} size="sm" className="max-md:hidden">
             Contact

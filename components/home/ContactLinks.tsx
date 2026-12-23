@@ -21,14 +21,14 @@ function Method({ href, label, value, icon, tone = "accent", external = false }:
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={cn(
-        "group bg-surface border-line shadow-card flex min-h-[4.5rem] items-center gap-4 rounded-lg border p-4 no-underline transition-colors",
+        "group bg-surface border-line shadow-card flex min-h-[4.5rem] items-center gap-4 rounded-lg border p-4 no-underline transition-[border-color,background-color,transform,box-shadow] duration-[180ms] ease-[var(--mo-ease-out)] hover:bg-raised active:translate-y-px",
         wa ? "hover:border-wa-line" : "hover:border-accent-line",
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-md",
+          "flex size-11 shrink-0 items-center justify-center rounded-md transition-transform duration-[180ms] ease-[var(--mo-ease-out)] group-hover:scale-[1.06]",
           wa ? "bg-wa-soft text-wa" : "bg-accent-soft text-accent",
         )}
       >

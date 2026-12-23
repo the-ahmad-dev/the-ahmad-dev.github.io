@@ -19,7 +19,7 @@ const tones = {
 /** Inline link. Underlined on hover; external links show an icon and open in a new tab. */
 export function TextLink({ href, tone = "accent", className, children }: TextLinkProps) {
   const cls = cn(
-    "inline-flex items-center gap-1.5 no-underline hover:underline underline-offset-4",
+    "group/link inline-flex items-center gap-1.5 no-underline hover:underline underline-offset-4",
     tones[tone],
     className,
   );
@@ -28,7 +28,7 @@ export function TextLink({ href, tone = "accent", className, children }: TextLin
     return (
       <a href={href} className={cls} target="_blank" rel="noopener noreferrer">
         {children}
-        <ArrowUpRight aria-hidden="true" className="size-[15px]" strokeWidth={2} />
+        <ArrowUpRight aria-hidden="true" className="size-[15px] transition-transform duration-[180ms] ease-[var(--mo-ease-out)] group-hover/link:translate-x-px group-hover/link:-translate-y-px" strokeWidth={2} />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );

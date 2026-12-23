@@ -1,3 +1,5 @@
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { HeroStack } from "@/components/diagrams/HeroStack";
 import { Container } from "@/components/layout/Container";
 import { ButtonLink } from "@/components/ui/Button";
@@ -50,19 +52,30 @@ export function Hero() {
 
         <figure className="hero-in m-0 mx-auto w-full max-w-[280px] sm:max-w-[450px]" style={{ "--d": 2 } as React.CSSProperties}>
           <HeroStack />
-          <ul
-            aria-label="Layers of the illustration"
-            className="text-muted mx-auto mt-1.5 grid gap-x-4 gap-y-1.5 text-[0.8125rem] sm:grid-cols-2"
-          >
-            {hero.legend.map((item, i) => (
-              <li key={item} className="flex items-baseline gap-2.5">
-                <span className="text-accent min-w-6 font-mono text-[0.7rem] font-medium tracking-[0.06em]">
-                  0{i + 1}
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          <nav aria-label="Explore the four layers on the Expertise page" className="mt-2">
+            <ul className="mx-auto grid gap-x-3 gap-y-0.5 sm:grid-cols-2">
+              {hero.legend.map((item, i) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="group text-muted hover:text-fg flex items-center gap-2.5 rounded-sm py-1.5 text-[0.875rem] no-underline transition-colors"
+                  >
+                    <span className="text-accent min-w-6 font-mono text-[0.7rem] font-medium tracking-[0.06em]">
+                      0{i + 1}
+                    </span>
+                    <span className="group-hover:border-accent-line border-b border-transparent transition-colors">
+                      {item.label}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="text-accent size-3.5 -translate-x-0.5 opacity-50 transition group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                      strokeWidth={2}
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <figcaption className="sr-only">
             Fig. 1. Conceptual stack: architecture spans every layer, and technical leadership
             directs the whole.

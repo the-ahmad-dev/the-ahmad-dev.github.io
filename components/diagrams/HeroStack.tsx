@@ -1,5 +1,7 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
+import { Overlays } from "./motion";
+import { cycle, glowCircle, glowLine, glowPoly, glowRect, signal, type Spec } from "./motion-spec";
 import { Circle, Line, Path, Rect, Text, dg } from "./primitives";
 
 /*
@@ -14,6 +16,15 @@ const W = 170;
 const H = 85;
 const D = 14;
 const CYS = [150, 268, 386, 504] as const;
+
+/*
+ * Ambient sequence (one 15 s cycle, then a rest): leadership directs the stack, a signal enters the
+ * interface layer and passes down through AI, backend and data, and cloud infrastructure, each layer
+ * lighting as it receives it; the architecture dimension line then brightens across all layers.
+ */
+const LAYER_AT = [1.2, 3.3, 5.7, 7.9] as const;
+const LINK_AT = [2.1, 4.5, 6.7] as const; // signals between layers 1-2, 2-3, 3-4
+const AI_NODE_AT = 3.5;
 
 function Plane({ cy, children }: { cy: number; children: ReactNode }) {
   return (
@@ -105,6 +116,16 @@ function Infrastructure() {
   );
 }
 
+/** The element on each plane that lights up when the layer is active (drawn in plane space). */
+function focusItems(index: number): Spec[] {
+  const at = LAYER_AT[index] as number;
+  if (index === 0) return [glowRect(30, 40, 50, 40, 4, at)];
+  if (index === 1)
+    return [glowCircle(0, 0, 17, at), ...AI_NODES.map(([x, y], k) => glowCircle(x, y, 8, AI_NODE_AT + k * 0.15))];
+  if (index === 2) return [glowRect(-85, -12, 170, 22, 4, at)];
+  return [glowRect(-22, -18, 44, 36, 4, at)];
+}
+
 const PLANES = [Interface, Intelligence, Services, Infrastructure] as const;
 
 function Slab({ index }: { index: number }) {
@@ -120,7 +141,9 @@ function Slab({ index }: { index: number }) {
       <polygon className={dg(index === 1 ? "sf-top sf-em" : "sf-top")} points={top} />
       <Plane cy={cy}>
         <Detail />
+        <Overlays items={focusItems(index)} />
       </Plane>
+      <Overlays items={[glowPoly(top, LAYER_AT[index] as number)]} />
     </g>
   );
 }
@@ -145,6 +168,9 @@ export function HeroStack({ className }: { className?: string }) {
             <g key={px}>
               <Line x1={px} y1={up + 24} x2={px} y2={lo - 22} c="flow" />
               <Circle x={px} y={lo - 22} r={3} c="adot" />
+              <Overlays
+                items={[signal(`M${px} ${up + 24} V${lo - 22}`, (LINK_AT[i - 1] as number) + PILLARS.indexOf(px) * 0.12)]}
+              />
             </g>
           ))}
         </g>,
@@ -153,7 +179,7 @@ export function HeroStack({ className }: { className?: string }) {
   }
 
   return (
-    <div className={`dg dg-hero ${className ?? ""}`}>
+    <div className={`dg dg-hero dg-live ${className ?? ""}`} style={cycle(15)}>
       <svg
         viewBox="0 0 580 620"
         role="img"
@@ -197,6 +223,7 @@ export function HeroStack({ className }: { className?: string }) {
         {CYS.map((cy) => (
           <Path key={cy} d={`M44 ${cy} H${CX - W - 10}`} c="dim dot-line" />
         ))}
+        <Overlays items={[glowLine("M44 110 V548", 9.4, true)]} />
         <Text x={30} y={330} c="al lbl" anchor="middle" transform="rotate(-90 30 330)">
           ARCHITECTURE
         </Text>
@@ -212,6 +239,7 @@ export function HeroStack({ className }: { className?: string }) {
         <Circle x={396} y={44} r={7} c="dm" />
         <Circle x={452} y={62} r={7} c="dm" />
         <Circle x={426} y={100} r={9} c="de" />
+        <Overlays items={[glowCircle(426, 100, 9, 0.2), signal("M426 100 V138", 0.5)]} />
         <Text x={462} y={52} c="al lbl">
           LEADERSHIP
         </Text>
