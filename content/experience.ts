@@ -54,7 +54,7 @@ export const roles: readonly Role[] = [
   },
   {
     employer: "Mslm",
-    title: "Assistant Project Manager",
+    title: "Associate Project Manager",
     period: "Feb 2024 – Sep 2024",
     summary: "First people-management role: a team of four, hands-on throughout.",
     leadership: [
