@@ -41,10 +41,10 @@
 .dg-arrow-em path { fill: var(--accent); }
 
 /* Flagship cards render labels slightly larger. */
-.dg-card .dg-at { font-size: 12px; }
-.dg-card .dg-al { font-size: 11.5px; }
-.dg-wide .dg-at { font-size: 13.5px; }
-.dg-wide .dg-al { font-size: 12.5px; }
+.dg-card .dg-at { font-size: 12.5px; }
+.dg-card .dg-al { font-size: 12px; }
+.dg-wide .dg-at { font-size: 14px; }
+.dg-wide .dg-al { font-size: 13px; }
 .dg-compact .dg-at { font-size: 15.5px; }
 .dg-compact .dg-al { font-size: 15px; }
 
@@ -53,16 +53,26 @@
   .dg-lbl { display: none; }
 }
 
-/* Restrained motion: only when the visitor has not asked for less. */
+/* Entrance only: the stack rises into place once. Recurring motion lives in motion.css. */
 @keyframes dg-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes dg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes dg-flow { to { stroke-dashoffset: -16; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .dg-hero .dg-slab {
-    animation: dg-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both, dg-bob 8s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 110ms), calc(1s + var(--i) * 400ms);
+    animation: dg-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 110ms);
   }
-  .dg-hero .dg-flow { animation: dg-flow 2.4s linear infinite; }
-  .dg-agent .dg-flow { animation: dg-flow 2.8s linear infinite; }
 }
+
+/* Discipline map (Expertise page): links in an SVG, lit by hover and focus. */
+.dm .dm-box { fill: var(--surface); stroke: var(--dg-stroke); stroke-width: 1; transition: stroke var(--mo-feedback) var(--mo-ease-inout), fill var(--mo-feedback) var(--mo-ease-inout), opacity var(--mo-feedback) var(--mo-ease-inout); }
+.dm .dm-box-accent { fill: var(--surface-raised); }
+.dm .dm-box.is-lit { stroke: var(--accent); fill: var(--accent-soft); }
+.dm .dm-box.is-dim { opacity: 0.55; }
+.dm .dm-num { font: 500 13px var(--font-geist-mono), ui-monospace, monospace; fill: var(--accent); letter-spacing: 0.06em; }
+.dm .dm-label { font: 500 15px var(--font-geist-sans), system-ui, sans-serif; fill: var(--text); transition: opacity var(--mo-feedback) var(--mo-ease-inout); }
+.dm .dm-label.is-dim { opacity: 0.6; }
+.dm .dm-edge { fill: none; stroke: var(--dg-line); stroke-width: 1.2; opacity: 0.7; transition: stroke var(--mo-feedback) var(--mo-ease-inout), opacity var(--mo-feedback) var(--mo-ease-inout); }
+.dm .dm-bus { stroke-dasharray: 4 4; }
+.dm .dm-edge.is-lit { stroke: var(--accent); opacity: 1; }
+.dm .dm-node { cursor: pointer; outline: none; }
+.dm .dm-node:focus-visible .dm-box { stroke: var(--focus); stroke-width: 2.5; }

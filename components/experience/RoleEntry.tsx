@@ -19,7 +19,7 @@ function Group({ title, items }: { title: string; items: readonly string[] }) {
 /** One role on the timeline, with hands-on engineering and leadership responsibilities kept apart. */
 export function RoleEntry({ role }: { role: Role }) {
   return (
-    <li className="timeline-item" data-current={role.current ? "true" : "false"}>
+    <li className="timeline-item" data-reveal data-current={role.current ? "true" : "false"}>
       <time className="text-subtle pt-0.5 font-mono text-[0.8125rem] leading-relaxed tracking-[0.02em] tabular-nums">
         {role.period}
       </time>
@@ -27,7 +27,8 @@ export function RoleEntry({ role }: { role: Role }) {
         <h3 className="text-[1.1875rem] font-semibold tracking-tight">
           {role.title} <span className="text-muted font-normal">· {role.employer}</span>
         </h3>
-        {role.handsOn.length > 0 ? <Group title="Hands-on engineering" items={role.handsOn} /> : null}
+        <p className="text-fg mt-1.5 max-w-[46rem] leading-relaxed">{role.summary}</p>
+        {role.handsOn.length > 0 ? <Group title="Engineering" items={role.handsOn} /> : null}
         {role.leadership && role.leadership.length > 0 ? (
           <Group title="Technical leadership and delivery" items={role.leadership} />
         ) : null}

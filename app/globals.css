@@ -2,6 +2,7 @@
 @import "../styles/tokens.css";
 @import "../styles/diagrams.css";
 @import "../styles/sections.css";
+@import "../styles/motion.css";
 
 /* Map design tokens to Tailwind utilities (bg-surface, text-muted, border-border …). */
 @theme inline {
@@ -130,13 +131,20 @@ p {
   background: var(--accent-soft);
 }
 
-/* Reduced motion: no animation or transition. */
+/*
+ * Reduced motion: no animation or transition, and no smooth scrolling. The one exception is the
+ * recurring illustration animation, which a visitor can switch on with the pause control
+ * (html[data-motion="on"]); it never starts on its own for them.
+ */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
     animation: none !important;
     transition: none !important;
+  }
+  html,
+  html * {
     scroll-behavior: auto !important;
   }
 }

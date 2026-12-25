@@ -1,6 +1,36 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
+import { Overlays } from "./motion";
+import { cycle, glowRect, signal, type Spec } from "./motion-spec";
 import { Edge, Line, Markers, Rect, Text } from "./primitives";
+
+/* Ambient sequences (18 s cycle), in zone-local coordinates. */
+const DOMAIN_AMBIENT: Spec[] = [
+  glowRect(0, 0, 112, 66, 6, 0.4),
+  signal("M112 33 H188", 0.9),
+  glowRect(188, 0, 112, 66, 6, 1.6),
+  glowRect(188, 100, 112, 66, 6, 12.2),
+];
+const TIME_AMBIENT: Spec[] = [
+  signal("M0 78 H300", 2.4, true),
+  glowRect(14, 56, 84, 24, 5, 2.8),
+  glowRect(108, 56, 84, 24, 5, 3.5),
+  glowRect(206, 56, 78, 24, 5, 4.2),
+  ...[0, 1, 2, 3, 4].map((k) => glowRect(14 + k * 56, 112, 40, 18, 4, 5.0 + k * 0.22)),
+];
+const FLOW_AMBIENT: Spec[] = [
+  glowRect(0, 40, 90, 30, 15, 6.4),
+  signal("M45 55 H150", 6.8),
+  glowRect(105, 40, 90, 30, 15, 7.6),
+  signal("M150 55 H255", 8.0),
+  glowRect(210, 40, 90, 30, 15, 8.8),
+  glowRect(0, 40, 90, 30, 15, 10.0),
+  signal("M45 70 C45 110, 70 127, 103 127", 10.4, true),
+  glowRect(105, 112, 90, 30, 15, 11.5),
+  signal("M255 40 C255 4, 195 4, 160 38", 12.7, true),
+  glowRect(105, 40, 90, 30, 15, 13.8),
+  glowRect(210, 40, 90, 30, 15, 14.5),
+];
 
 function Entity({ x, y, w, h, title, em = false }: { x: number; y: number; w: number; h: number; title: string; em?: boolean }) {
   return (
@@ -35,6 +65,8 @@ function DomainZone({ ox, oy }: { ox: number; oy: number }) {
       <Line x1={188} y1={133} x2={112} y2={133} />
       <Line x1={112} y1={129} x2={112} y2={137} />
       <Line x1={244} y1={66} x2={244} y2={100} c="dl dash" />
+      {/* Ambient: related entities activate in turn; a holiday change activates Holiday later. */}
+      <Overlays items={DOMAIN_AMBIENT} />
     </Zone>
   );
 }
@@ -56,6 +88,8 @@ function TimeZone({ ox, oy }: { ox: number; oy: number }) {
         <Rect key={k} x={14 + k * 56} y={112} w={40} h={18} rx={4} />
       ))}
       <Text x={14} y={150} c="al">attendance, derived</Text>
+      {/* Ambient: a highlight travels the work day; the open block settles; attendance is derived. */}
+      <Overlays items={TIME_AMBIENT} />
     </Zone>
   );
 }
@@ -77,6 +111,8 @@ function FlowZone({ ox, oy, id }: { ox: number; oy: number; id: string }) {
       <Edge id={id} d="M45 70 C45 110, 70 127, 103 127" />
       <Edge id={id} d="M255 40 C255 4, 195 4, 160 38" dash />
       <Text x={205} y={12} c="al" anchor="middle">holiday change</Text>
+      {/* Ambient: approve path, then the rejected alternative, then a holiday change recounts leave. */}
+      <Overlays items={FLOW_AMBIENT} />
     </Zone>
   );
 }
@@ -92,7 +128,7 @@ export function WorkflowModel({ variant }: { variant: "wide" | "compact" }) {
   const id = useId();
   const compact = variant === "compact";
   return (
-    <div className={`dg dg-card ${compact ? "dg-compact" : "dg-wide"}`}>
+    <div className={`dg dg-card dg-live ${compact ? "dg-compact" : "dg-wide"}`} style={cycle(18)}>
       <svg
         viewBox={compact ? "0 0 320 610" : "0 0 940 200"}
         role="img"

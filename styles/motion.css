@@ -1,0 +1,213 @@
+/*
+ * Motion design system.
+ *
+ * Ambient motion (the recurring animation inside illustrations) is plain CSS driven by three
+ * attributes that a small script maintains:
+ *   html[data-motion="on"|"off"]  the visitor's preference (reduced-motion visitors start "off")
+ *   .dg-live[data-inview="true"]  the illustration is on screen
+ *   html[data-doc-hidden]         the tab is in the background
+ * Resting state first: every animated overlay is invisible at rest, so a paused, off-screen,
+ * reduced-motion or script-less page shows the complete illustration with nothing missing.
+ * Only opacity and stroke-dashoffset are animated; no layout property ever changes.
+ */
+
+:root {
+  /* Easing: calm deceleration for entrances and travel, symmetric for glows. */
+  --mo-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --mo-ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Durations. Ambient cycles are set per illustration with --cycle (11 to 16 s). */
+  --mo-feedback: 180ms; /* hover, press, focus */
+  --mo-enter: 400ms; /* section and timeline entrances */
+  --mo-theme: 300ms; /* theme change cross-fade */
+}
+
+/* ---- Overlay shapes (invisible until animated) ---- */
+.dg-hl {
+  fill: var(--accent);
+  fill-opacity: 0.2;
+  stroke: var(--accent-strong);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.dg-hl-line { fill: none; stroke: var(--accent-strong); stroke-width: 2; stroke-linecap: round; opacity: 0; }
+.dg-sig {
+  --dash: 14;
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: var(--dash) 130;
+  stroke-dashoffset: var(--dash);
+  opacity: 0;
+}
+/* The agent and tenant diagrams carry the clearest stories, so their signals are a little longer
+   and thicker, with a soft halo. */
+.dg-agent .dg-sig,
+.dg-tenant .dg-sig {
+  --dash: 20;
+  stroke-width: 3.4;
+  filter: drop-shadow(0 0 2.5px var(--accent));
+}
+/* A rejected request: a plain cross, drawn in the text colour so it never relies on hue. */
+.dg-reject { opacity: 0; }
+.dg-reject line { fill: none; stroke: var(--text); stroke-width: 3.2; stroke-linecap: round; }
+.dg-reject-bg { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.dg-check-hl { fill: none; stroke: var(--accent-strong); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+
+/* ---- Keyframes: one pulse per cycle, each in its own window of the cycle ---- */
+@keyframes mo-glow {
+  0% { opacity: 0; }
+  3.75% { opacity: 1; }
+  7.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes mo-glow-l {
+  0% { opacity: 0; }
+  4% { opacity: 1; }
+  8% { opacity: 1; }
+  13% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes mo-sig {
+  0% { opacity: 0; stroke-dashoffset: var(--dash, 14); }
+  1.2% { opacity: 1; }
+  8.8% { opacity: 1; }
+  10% { opacity: 0; stroke-dashoffset: -100; }
+  100% { opacity: 0; stroke-dashoffset: -100; }
+}
+@keyframes mo-sig-l {
+  0% { opacity: 0; stroke-dashoffset: var(--dash, 14); }
+  1.6% { opacity: 1; }
+  14.4% { opacity: 1; }
+  16% { opacity: 0; stroke-dashoffset: -100; }
+  100% { opacity: 0; stroke-dashoffset: -100; }
+}
+/* A blocked request holds a little longer than other cues, then fades naturally. */
+@keyframes mo-reject {
+  0% { opacity: 0; }
+  1.8% { opacity: 1; }
+  10% { opacity: 1; }
+  15% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes mo-check {
+  0% { opacity: 0; stroke-dashoffset: 100; }
+  0.6% { opacity: 1; stroke-dashoffset: 100; }
+  4% { opacity: 1; stroke-dashoffset: 0; }
+  8% { opacity: 1; stroke-dashoffset: 0; }
+  12% { opacity: 0; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+/*
+ * ---- Engine: runs only when motion is on; paused unless on screen and the tab is visible ----
+ * Animations attach only once the controller has marked an illustration (data-inview), which happens
+ * after hydration, so none of this work competes with the first paint.
+ */
+.dg-live { --play: paused; }
+.dg-live[data-inview="true"] { --play: running; }
+html[data-doc-hidden] .dg-live { --play: paused; }
+
+html[data-motion="on"] .dg-live[data-inview] .mo {
+  animation-duration: var(--cycle, 14s);
+  animation-timing-function: var(--mo-ease-inout);
+  animation-iteration-count: infinite;
+  animation-delay: var(--at, 0s);
+  animation-play-state: var(--play);
+}
+html[data-motion="on"] .dg-live[data-inview] .mo-glow { animation-name: mo-glow; }
+html[data-motion="on"] .dg-live[data-inview] .mo-glow-l { animation-name: mo-glow-l; }
+html[data-motion="on"] .dg-live[data-inview] .mo-sig { animation-name: mo-sig; }
+html[data-motion="on"] .dg-live[data-inview] .mo-sig-l { animation-name: mo-sig-l; }
+html[data-motion="on"] .dg-live[data-inview] .mo-reject { animation-name: mo-reject; }
+html[data-motion="on"] .dg-live[data-inview] .mo-check { animation-name: mo-check; }
+
+/* ---- Theme switch: a brief colour cross-fade, applied to this one change only ---- */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color var(--mo-theme) var(--mo-ease-inout),
+    border-color var(--mo-theme) var(--mo-ease-inout),
+    color var(--mo-theme) var(--mo-ease-inout),
+    fill var(--mo-theme) var(--mo-ease-inout),
+    stroke var(--mo-theme) var(--mo-ease-inout) !important;
+}
+
+/* ---- Arriving on an in-page target (for example from the hero labels): a one-time cue ---- */
+@keyframes mo-target {
+  0% { background-color: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
+  100% { background-color: transparent; box-shadow: 0 0 0 6px transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  h3[id^="discipline-"]:target {
+    border-radius: 4px;
+    animation: mo-target 1.8s var(--mo-ease-out) 1;
+  }
+}
+
+/* ---- Career timeline: segments and milestones appear once as they are reached ---- */
+html[data-motion="on"] .timeline-item[data-reveal]::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 600ms var(--mo-ease-out);
+}
+html[data-motion="on"] .timeline-item[data-reveal][data-seen="true"]::before { transform: none; }
+html[data-motion="on"] .timeline-item[data-reveal]::after {
+  transform: scale(0.4);
+  opacity: 0.3;
+  transition:
+    transform var(--mo-enter) var(--mo-ease-out) 120ms,
+    opacity var(--mo-enter) var(--mo-ease-out) 120ms;
+}
+html[data-motion="on"] .timeline-item[data-reveal][data-seen="true"]::after {
+  transform: none;
+  opacity: 1;
+  animation: mo-milestone 900ms var(--mo-ease-out) 200ms 1;
+}
+@keyframes mo-milestone {
+  0% { box-shadow: 0 0 0 0 var(--accent-line); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+/* ---- Career progression track: engineering on the left, leadership growing to the right ---- */
+.prog { position: relative; }
+@media (min-width: 1024px) {
+  .prog::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-strong), var(--accent));
+  }
+  .prog > li { border-top-color: transparent; position: relative; }
+  .prog > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: var(--bg);
+    border: 1.5px solid color-mix(in srgb, var(--border-strong), var(--accent) calc(var(--i, 0) * 33%));
+  }
+  .prog > li:last-child::before { background: var(--accent); border-color: var(--accent); }
+  html[data-motion="on"] .prog[data-reveal]::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--mo-ease-out);
+  }
+  html[data-motion="on"] .prog[data-reveal][data-seen="true"]::before { transform: none; }
+  html[data-motion="on"] .prog[data-reveal] > li::before {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      opacity var(--mo-enter) var(--mo-ease-out) calc(var(--i, 0) * 220ms + 200ms),
+      transform var(--mo-enter) var(--mo-ease-out) calc(var(--i, 0) * 220ms + 200ms);
+  }
+  html[data-motion="on"] .prog[data-reveal][data-seen="true"] > li::before { opacity: 1; transform: none; }
+}

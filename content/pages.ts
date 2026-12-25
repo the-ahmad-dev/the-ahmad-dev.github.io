@@ -17,7 +17,7 @@ export const pages = {
       "AI engineering, backend and system architecture, cloud and DevOps, full-stack delivery and technical leadership.",
     label: "Expertise",
     title: "Expertise",
-    lead: "Capabilities grouped by the kind of problem they solve, with the practices I use and where they apply.",
+    lead: "The problems I solve, the practices I apply and the decisions I make across AI, backend, frontend, data, cloud and technical leadership.",
   },
   experience: {
     path: "/experience/",
@@ -26,7 +26,7 @@ export const pages = {
       "Career journey across full-stack engineering, AI products and technical leadership.",
     label: "Experience",
     title: "Experience",
-    lead: "Full-stack engineering, AI products and technical leadership, from hands-on development to leading engineers.",
+    lead: "From full-stack engineer to technical lead: five roles, with hands-on engineering at the centre of each.",
   },
   about: {
     path: "/about/",
@@ -34,6 +34,6 @@ export const pages = {
     description: "Background, engineering approach and contact details.",
     label: "About",
     title: "About",
-    lead: "I'm a senior software engineer working across AI engineering, system architecture and technical leadership.",
+    lead: "A senior software engineer who architects systems, builds them hands-on, makes the technical decisions and leads the team that ships them.",
   },
 } as const;

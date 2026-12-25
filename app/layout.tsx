@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Providers } from "@/components/layout/Providers";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { site } from "@/content/site";
+import { motionInitScript } from "@/lib/motion";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + motionInitScript }} />
         {/* Without JavaScript the menu button cannot work; the page list below the header replaces it. */}
         <noscript>
           <style>{"[aria-controls=mobile-menu]{display:none!important}"}</style>

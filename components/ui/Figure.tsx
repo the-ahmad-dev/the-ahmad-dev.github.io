@@ -19,7 +19,7 @@ export function Figure({ label, caption, className, children }: FigureProps) {
       )}
     >
       <ScrollPlate>{children}</ScrollPlate>
-      <figcaption className="border-line text-subtle flex flex-wrap gap-x-3 gap-y-1 border-t px-4 py-3 font-mono text-xs leading-normal [overflow-wrap:anywhere]">
+      <figcaption className="border-line text-subtle flex flex-wrap gap-x-3 gap-y-1 border-t px-4 py-3 font-mono text-[0.8125rem] leading-normal [overflow-wrap:anywhere]">
         <b className="text-accent font-medium tracking-[0.06em] whitespace-nowrap">{label}</b>
         <span className="min-w-0 flex-[1_1_14rem]">{caption}</span>
       </figcaption>

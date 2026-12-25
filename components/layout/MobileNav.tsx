@@ -83,20 +83,25 @@ export function MobileNav({ items, contactHref }: MobileNavProps) {
           >
             <ul>
               {items.map((item, i) => (
-                <li key={item.href}>
+                <m.li
+                  key={item.href}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, delay: 0.04 + i * 0.035, ease: [0.2, 0.7, 0.2, 1] }}
+                >
                   <Link
                     href={item.href}
                     onClick={() => close(false)}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "border-line flex min-h-14 items-baseline gap-4 border-b py-3.5 text-2xl font-semibold tracking-tight no-underline",
-                      isActive(item.href) && "text-accent",
+                      "border-line flex min-h-14 items-baseline gap-4 border-b py-3.5 text-2xl font-semibold tracking-tight no-underline transition-colors",
+                      isActive(item.href) ? "text-accent" : "hover:text-accent",
                     )}
                   >
                     <span className="text-label text-accent">0{i + 1}</span>
                     {item.label}
                   </Link>
-                </li>
+                </m.li>
               ))}
             </ul>
             <Link

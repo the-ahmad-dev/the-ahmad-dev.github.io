@@ -43,6 +43,12 @@ export function ThemeToggle() {
 
   function toggle() {
     const next: Theme = theme === "dark" ? "light" : "dark";
+    // A short colour cross-fade for this one change only, never on every element all the time.
+    const root = document.documentElement;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("theme-switching");
+      window.setTimeout(() => root.classList.remove("theme-switching"), 360);
+    }
     applyTheme(next);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, next);

@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 /** One technology label: plain text, no logo, no level. */
 export function TechChip({ children }: { children: string }) {
   return (
-    <li className="border-line text-muted rounded-sm border px-2 py-[3px] font-mono text-xs leading-[1.3]">
+    <li className="border-line text-muted rounded-sm border px-2 py-1 font-mono text-[0.8125rem] leading-[1.3]">
       {children}
     </li>
   );

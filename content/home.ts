@@ -8,13 +8,14 @@ export const hero = {
   /** The final word is rendered in the accent colour. */
   tagline: "Engineering intelligent systems.",
   intro:
-    "I build AI-powered products, the backend systems behind them and the cloud they run on, and lead the engineers who ship them.",
+    "I design and build AI-powered products, backend systems and cloud infrastructure, and lead engineering teams to deliver reliable software.",
   caption: "AI engineering · Azure and Google Cloud",
+  /** The four layers of the illustration, each linking to its discipline on the Expertise page. */
   legend: [
-    "Full-stack interfaces",
-    "AI and LLM systems",
-    "Backend and data",
-    "Cloud and DevOps",
+    { label: "Full-stack interfaces", href: "/expertise/#discipline-5" },
+    { label: "AI and LLM systems", href: "/expertise/#discipline-2" },
+    { label: "Backend and data", href: "/expertise/#discipline-3" },
+    { label: "Cloud and DevOps", href: "/expertise/#discipline-4" },
   ],
 } as const;
 

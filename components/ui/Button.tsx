@@ -8,7 +8,7 @@ type Variant = "primary" | "secondary";
 type Size = "md" | "sm";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md border font-semibold no-underline transition-colors cursor-pointer";
+  "group inline-flex items-center justify-center gap-2 rounded-md border font-semibold no-underline transition-[background-color,border-color,color,transform] duration-[180ms] ease-[var(--mo-ease-out)] cursor-pointer active:translate-y-px";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-strong border-transparent",
@@ -46,7 +46,7 @@ export function ButtonLink({
   const content = (
     <>
       {children}
-      {arrow ? <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2} /> : null}
+      {arrow ? <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-[180ms] ease-[var(--mo-ease-out)] group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5" strokeWidth={2} /> : null}
     </>
   );
   const cls = classes(variant, size, className);

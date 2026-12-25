@@ -1,4 +1,6 @@
 import { useId } from "react";
+import { Overlays } from "./motion";
+import { checkDraw, cycle, glowCircle, glowPath, glowRect, signal, type Spec } from "./motion-spec";
 import { Circle, Edge, Line, Markers, Path, Rect, Text } from "./primitives";
 
 type Glyph = "db" | "doc" | "chart" | "write" | "search";
@@ -54,11 +56,33 @@ const TOOLS: ReadonlyArray<{ x: number; y: number; glyph: Glyph; write?: boolean
   { x: 213, y: 120, glyph: "search" },
 ];
 
+/* Ambient sequence (14 s cycle): request, router, guard, agent; a read tool call and its response; state; a consequential call to confirmation; a direct dispatch. */
+const AMBIENT: Spec[] = [
+  glowRect(14, 158, 52, 24, 12, 0.2),
+  signal("M66 170 H270", 0.6),
+  glowPath("M120 146 L144 170 L120 194 L96 170 Z", 1.1),
+  glowPath("M205 158 l10 4 v10 q0 8 -10 12 q-10 -4 -10 -12 v-10 z", 1.7),
+  glowCircle(AX, AY, 30, 2.2),
+  signal(`M${AX} ${AY} L213 120`, 2.8),
+  glowRect(197, 104, 32, 32, 8, 3.6),
+  signal(`M213 120 L${AX} ${AY}`, 4.0),
+  signal(`M${AX} ${AY + 30} V252`, 4.9),
+  glowPath(`M${AX - 22} 262 a22 7 0 0 1 44 0 v20 a22 7 0 0 1 -44 0 z`, 5.7),
+  glowCircle(AX, AY, 30, 6.2),
+  signal(`M${AX} ${AY} L213 220`, 6.8),
+  glowRect(197, 204, 32, 32, 8, 7.6),
+  signal("M330 170 H436", 7.7),
+  glowRect(440, 152, 60, 36, 8, 8.7),
+  checkDraw("M458 170 l7 7 l14 -14", 8.9),
+  signal("M120 146 V120 H196", 9.8, true),
+  glowRect(197, 104, 32, 32, 8, 11.0),
+];
+
 /** Agent orchestration: router, guard, central agent, tools, state, human confirmation. Synthetic. */
 export function AgentOrchestration({ className }: { className?: string }) {
   const id = useId();
   return (
-    <div className={`dg dg-agent dg-card ${className ?? ""}`}>
+    <div className={`dg dg-agent dg-card dg-live ${className ?? ""}`} style={cycle(14)}>
       <svg viewBox="0 0 520 340" role="img" aria-labelledby={`${id}-t ${id}-d`} xmlns="http://www.w3.org/2000/svg">
         <title id={`${id}-t`}>Agent orchestration</title>
         <desc id={`${id}-d`}>
@@ -101,6 +125,8 @@ export function AgentOrchestration({ className }: { className?: string }) {
         <Edge id={id} d="M330 170 H436" em />
         <Rect x={440} y={152} w={60} h={36} c="dm" rx={8} />
         <Path d="M458 170 l7 7 l14 -14" c="check" />
+
+        <Overlays items={AMBIENT} />
 
         <Text x={120} y={214} c="al lbl" anchor="middle">ROUTER</Text>
         <Text x={205} y={150} c="al lbl" anchor="middle">GUARD</Text>
